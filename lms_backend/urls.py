@@ -20,6 +20,8 @@ from rest_framework.authtoken.views import ObtainAuthToken
 
 from accounts.views import TrainerSignupView
 from accounts.views import TrainerProfileRetrieveUpdateView
+from accounts.views import StudentSignUpView
+from accounts.views import StudentProfileRetriveUpdateView
 
 from course_management.views import CourseListCreateView
 from course_management.views import CourseRetrieveUpdateDeleteView
@@ -49,6 +51,13 @@ urlpatterns = [
     # lesson
     path("module/<int:pk>/lesson/",LessonCreateView.as_view()),
     path("lesson/<int:pk>/",LessonRetriveUpdateDestroyView.as_view()),
+
+    # student
+    path("student/signup/",StudentSignUpView.as_view()),
+    path("student/profile/",StudentProfileRetriveUpdateView.as_view()),
+    
+
+
     
     
 
