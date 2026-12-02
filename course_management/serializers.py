@@ -40,6 +40,6 @@ class CourseSerializer(serializers.ModelSerializer):
 
     def get_total_duration(self,obj):
 
-        return Lesson.objects.filetr(module__course=obj).values("duration").aggregate(total=Sum("duration")).get("total",0)
+        return Lesson.objects.filter(module__course=obj).values("duration").aggregate(total=Sum("duration")).get("total",0)
 
   
